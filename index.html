@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>المستفيدون من برامج الموهوبين</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="agency-copy">
+        <strong>الإدارة العامة للتعليم بمحافظة الأحساء</strong>
+        <span>إدارة تنمية القدرات – قسم الموهوبين</span>
+      </div>
+      <img src="assets/img/moe-logo.png" class="moe-logo" alt="شعار وزارة التعليم">
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">لوحة المؤشرات والتحقق من جودة البيانات</p>
+        <h1>المستفيدون من برامج الموهوبين</h1>
+        <p>ارفع ملف الإكسل لتحليل أعداد الطلاب، جودة أرقام الهوية، التسجيلات، ومؤشر الاستفادة وفق قاعدة الأولوية المعتمدة.</p>
+      </section>
+
+      <section class="upload-card panel-3d" id="uploadSection">
+        <div class="upload-icon">⇧</div>
+        <div class="upload-copy"><h2>تحميل ملف بيانات الطلاب</h2><p>صيغة XLSX، والتحليل يتم داخل جهازك دون رفع البيانات إلى أي خادم.</p><div id="fileName" class="file-name">لم يتم اختيار ملف بعد</div></div>
+        <div class="upload-actions">
+          <input type="file" id="fileInput" accept=".xlsx" hidden>
+          <button id="chooseBtn" class="btn primary" type="button"><span class="spinner"></span><span class="btn-label">اختيار ملف الإكسل</span></button>
+          <button id="analyzeBtn" class="btn dark" type="button" disabled><span class="spinner"></span><span class="btn-label">تحليل البيانات</span></button>
+        </div>
+      </section>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+
+      <section id="dashboard" class="dashboard hidden">
+        <nav class="tabs panel-3d" aria-label="أقسام المنصة">
+          <button class="tab active" data-tab="overview">ملخص المؤشرات</button>
+          <button class="tab" data-tab="quality">فحص السجلات</button>
+          <button class="tab" data-tab="programs">البرامج</button>
+          <button class="tab" data-tab="reports">التقارير</button>
+        </nav>
+
+        <section class="tab-pane active" id="overview">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="overview-grid">
+            <article class="panel-3d indicator-card">
+              <div class="section-title"><div><span>المؤشر المعتمد</span><h2>مؤشر الاستفادة</h2></div><span class="badge">× 100</span></div>
+              <div class="gauge-wrap"><svg class="gauge" viewBox="0 0 220 130"><path class="gauge-bg" d="M25 110 A85 85 0 0 1 195 110"/><path id="gaugeValue" class="gauge-value" d="M25 110 A85 85 0 0 1 195 110" pathLength="100"/><text id="gaugeText" x="110" y="100">0%</text></svg></div>
+              <div class="fraction"><div><strong id="numerator">0</strong><span>الطلاب المشمولون في الإحصائية</span></div><div class="fraction-line"></div><div><strong id="denominator">0</strong><span>عدد الطلاب المعتمدين بعد استبعاد الأخطاء والتكرار</span></div></div><div id="duplicateNotice" class="duplicate-notice hidden"></div>
+            </article>
+            <article class="panel-3d"><div class="section-title"><div><span>جودة البيانات والشمول</span><h2>سجلات تحتاج الانتباه</h2></div></div><div id="calculationBreakdown" class="breakdown-grid"></div></article>
+          </div>
+          <article class="panel-3d"><div class="section-title"><div><span>قراءة سريعة</span><h2>ملخص تنفيذي</h2></div></div><div id="executiveSummary" class="summary-box"></div></article>
+        </section>
+
+        <section class="tab-pane" id="quality">
+          <article class="panel-3d quality-rule"><strong>أساس التحقق:</strong> يُعد السجل المدني / رقم الهوية غير صحيح إذا كان فارغًا، أو يحتوي على حروف أو رموز، أو كان أقل أو أكثر من 10 أرقام. ويظهر صف الإكسل الأصلي لكل حالة لتسهيل تعديلها في الملف.</article>
+          <div class="mini-kpis" id="qualityKpis"></div>
+          <article class="panel-3d"><div class="section-title"><div><span>السجلات التي تحتاج مراجعة</span><h2>تفاصيل جودة أرقام الهوية</h2></div><input id="qualitySearch" class="search" placeholder="بحث بالاسم أو السجل المدني / رقم الهوية أو المدرسة"></div><div class="table-wrap"><table><thead><tr><th>#</th><th>صف الإكسل</th><th>رقم السجل</th><th>الطالب/ـة</th><th>السجل المدني / رقم الهوية</th><th>الحالة</th><th>المدرسة</th><th>الصف</th></tr></thead><tbody id="qualityBody"></tbody></table></div></article>
+        </section>
+
+        <section class="tab-pane" id="programs">
+          <article class="panel-3d"><div class="section-title"><div><span>عرض التسجيلات كما هي</span><h2>أعداد المسجلين في البرامج</h2></div><input id="programSearch" class="search" placeholder="بحث باسم البرنامج"></div><div id="programBars" class="program-bars"></div></article>
+          <article class="panel-3d note-card"><strong>قاعدة الاحتساب:</strong> الطالب المسجل في مدارس الموهوبين أو فصول موهوبين أو برنامج الرعاية الصباحي يُحتسب مرة واحدة، ولا يُعاد احتسابه بسبب البرامج الأخرى. أما غير الموجود في هذه البرامج فيُحتسب مرة واحدة إن كان مسجلًا في أي برنامج آخر.</article>
+        </section>
+
+        <section class="tab-pane" id="reports">
+          <div class="report-grid">
+            <button class="report-card" data-report="summary"><span class="report-icon">▤</span><strong>طباعة ملخص المؤشرات</strong><small>A4 في صفحة واحدة أو حفظه PDF</small></button>
+            <button class="report-card" data-report="quality"><span class="report-icon">✓</span><strong>تصدير مشكلات الهوية CSV</strong><small>المكرر والناقص والزائد وغير الرقمي</small></button>
+            <button class="report-card" data-report="programs"><span class="report-icon">▥</span><strong>تصدير البرامج CSV</strong><small>أعداد التسجيل الخام لكل برنامج</small></button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer><strong>جميع الحقوق محفوظة</strong><span>أ. محمد بن عبدالعزيز العباد 0563660366</span></footer>
+  </div>
+  <script src="xlsx-lite.js"></script><script src="app.js"></script>
+</body>
+</html>
