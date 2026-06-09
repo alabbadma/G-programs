@@ -163,3 +163,75 @@ svg text{font-family:'Noto Kufi Arabic',sans-serif!important;font-synthesis:none
 @media screen and (max-width:700px){
   .site-header{min-height:230px}
 }
+
+/* v2.2 — Mobile-only patch: tabs, header spacing, duplicate status */
+@media screen and (max-width:700px){
+  /* Keep every tab visible at once without horizontal scrolling. */
+  .tabs{
+    display:grid!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:4px!important;
+    padding:6px!important;
+    overflow:visible!important;
+    width:100%!important;
+  }
+  .tab{
+    min-width:0!important;
+    width:100%!important;
+    padding:10px 3px!important;
+    font-size:8.5px!important;
+    line-height:1.6!important;
+    white-space:normal!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+  .tab.active{
+    border-radius:10px!important;
+    box-shadow:0 5px 11px rgba(23,35,38,.15)!important;
+  }
+
+  /* Separate the Ministry logo from the two header lines on phones. */
+  .site-header{
+    min-height:285px!important;
+    padding:34px 16px 30px!important;
+  }
+  .moe-logo{
+    top:34px!important;
+    width:132px!important;
+  }
+  .agency-copy{
+    top:178px!important;
+    right:18px!important;
+    left:18px!important;
+    width:auto!important;
+    max-width:none!important;
+    gap:8px!important;
+    text-align:right!important;
+  }
+  .agency-copy strong{
+    font-size:11.5px!important;
+    line-height:1.9!important;
+    white-space:normal!important;
+  }
+  .agency-copy span{
+    font-size:10.5px!important;
+    line-height:1.9!important;
+    text-align:center!important;
+    white-space:normal!important;
+  }
+
+  /* Keep duplicate identity status readable as one coherent badge. */
+  .status-pill{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:78px!important;
+    padding:7px 9px!important;
+    border-radius:12px!important;
+    font-size:8px!important;
+    line-height:1.5!important;
+    white-space:nowrap!important;
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+  }
+}
